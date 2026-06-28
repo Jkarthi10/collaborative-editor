@@ -1,9 +1,9 @@
-package com.collabeditor.controller;
+package com.collabeditor.collaborative_editor.controller;
 
-import com.collabeditor.dto.AuthResponse;
-import com.collabeditor.dto.LoginRequest;
-import com.collabeditor.dto.RegisterRequest;
-import com.collabeditor.service.AuthService;
+import com.collabeditor.collaborative_editor.dto.AuthResponse;
+import com.collabeditor.collaborative_editor.dto.LoginRequest;
+import com.collabeditor.collaborative_editor.dto.RegisterRequest;
+import com.collabeditor.collaborative_editor.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

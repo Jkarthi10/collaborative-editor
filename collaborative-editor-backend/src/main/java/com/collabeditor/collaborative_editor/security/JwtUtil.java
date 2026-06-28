@@ -1,4 +1,4 @@
-package com.collabeditor.security;
+package com.collabeditor.collaborative_editor.security;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -15,7 +15,7 @@ public class JwtUtil {
     @Value("${jwt.secret}")
     private String secret;
 
-    @Value("${jwt.expiration")
+    @Value("${jwt.expiration}")
     private long expiration;
 
     //generate token for a user

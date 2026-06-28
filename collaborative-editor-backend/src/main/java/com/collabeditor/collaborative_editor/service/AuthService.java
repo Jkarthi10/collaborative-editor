@@ -1,11 +1,11 @@
-package com.collabeditor.service;
+package com.collabeditor.collaborative_editor.service;
 
-import com.collabeditor.dto.AuthResponse;
-import com.collabeditor.dto.LoginRequest;
-import com.collabeditor.dto.RegisterRequest;
-import com.collabeditor.entity.User;
-import com.collabeditor.repository.UserRepository;
-import com.collabeditor.security.JwtUtil;
+import com.collabeditor.collaborative_editor.dto.AuthResponse;
+import com.collabeditor.collaborative_editor.dto.LoginRequest;
+import com.collabeditor.collaborative_editor.dto.RegisterRequest;
+import com.collabeditor.collaborative_editor.entity.User;
+import com.collabeditor.collaborative_editor.repository.UserRepository;
+import com.collabeditor.collaborative_editor.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

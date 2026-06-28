@@ -1,4 +1,4 @@
-package com.collabeditor.dto;
+package com.collabeditor.collaborative_editor.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,4 +1,4 @@
-package com.collabeditor.security;
+package com.collabeditor.collaborative_editor.security;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -35,10 +35,12 @@ public class SecurityConfig {
         return http.build();
     }
 
+    @Bean
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
 
+    @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration config) throws Exception{
         return config.getAuthenticationManager();
