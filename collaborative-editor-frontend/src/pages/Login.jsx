@@ -1,8 +1,8 @@
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
+import {useNavigate, Link} from "react-router-dom";
 import {useAuth} from "../context/AuthContext";
 
-import {api} from "../api/axios";
+import api from "../api/axios";
 
 export default function Login(){
     const [email, setEmail] = useState("");
@@ -36,7 +36,7 @@ export default function Login(){
             <h2>Login</h2>
 
             <form onSubmit={handleSubmit}>
-                <div>
+                <div style={{ marginBottom: 12 }}>
                     <input 
                         type="email"
                         placeholder="Email"
@@ -46,7 +46,7 @@ export default function Login(){
                     />
                 </div>
 
-                <div>
+                <div style={{ marginBottom: 12 }}>
                     <input
                         type="password"
                         placeholder="Password"
@@ -58,7 +58,7 @@ export default function Login(){
 
                 {error && <p style={{color: 'red'}}> {error}</p>}
 
-                <button type="submit" disabled = {loading}>
+                <button type="submit" disabled = {loading} style={{ padding: 10, width: '100%' }}>
                     {loading ? 'Logging in...' : 'Login'}
                 </button>
             </form>

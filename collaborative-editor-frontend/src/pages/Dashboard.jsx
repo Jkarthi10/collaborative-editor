@@ -1,7 +1,7 @@
 import {useNavigate} from 'react-router-dom';
 import {useState} from 'react';
 import {useAuth} from '../context/AuthContext';
-import {api} from '../api/axios';
+import api from '../api/axios';
 
 export default function Dashboard(){
     const [roomName, setRoomName] = useState('');
@@ -22,6 +22,8 @@ export default function Dashboard(){
             navigate(`/room/${roomCode}`);
         } catch (err){
             setError('Failed to create room');
+        }finally{
+            setLoading(false);
         }
     };
 
@@ -49,7 +51,7 @@ export default function Dashboard(){
                     required
                 />
                 {error && <p style={{color: 'red'}}>{error}</p>}
-                
+
                 <button type="submit" disabled={loading}>
                     {loading ? 'Creating...' : 'Create Room'}
                 </button>
