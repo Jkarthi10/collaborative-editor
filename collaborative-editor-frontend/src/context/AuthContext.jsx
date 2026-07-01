@@ -30,6 +30,3 @@ export function AuthProvider({ children }){
         return useContext(AuthContext);
     }
 };
-
-
-
