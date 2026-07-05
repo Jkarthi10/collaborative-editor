@@ -9,4 +9,6 @@ import java.util.Optional;
 @Repository
 public interface RoomRepository extends JpaRepository<Room, String> {
     Optional<Room> findById(String id);
+
+    Optional<Room> findByRoomCode(String roomCode);
 }
