@@ -23,7 +23,7 @@ public class JwtUtil {
         return Jwts.builder()
                 .setSubject(email)      //email is stored as subject
                 .setIssuer(String.valueOf(new Date()))
-                .setExpiration(new Date(System.currentTimeMillis() * expiration))
+                .setExpiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }

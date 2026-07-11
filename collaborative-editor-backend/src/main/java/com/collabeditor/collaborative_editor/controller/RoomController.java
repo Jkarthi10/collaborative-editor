@@ -32,4 +32,12 @@ public class RoomController {
         RoomResponse roomResponse = roomService.getRoomByCode(roomCode);
         return ResponseEntity.ok(roomResponse);
     }
+
+    // ✅ Add this — was missing!
+    @GetMapping("/{roomCode}/content")
+    public ResponseEntity<String> getRoomContent(
+            @PathVariable String roomCode
+    ){
+        return ResponseEntity.ok(roomService.getRoomContent(roomCode));
+    }
 }
