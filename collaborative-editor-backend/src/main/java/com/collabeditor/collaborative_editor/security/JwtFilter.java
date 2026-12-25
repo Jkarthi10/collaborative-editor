@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -33,31 +33,27 @@ public class JwtFilter extends OncePerRequestFilter {
                                     throws ServletException, IOException {
         String authHeader = request.getHeader("Authorization");
 
-        if(authHeader == null || !authHeader.startsWith("Bearer ")){
-            filterChain.doFilter(request,response);
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
             return;
         }
 
-        try{
-            String token = authHeader.substring(7);
-            String email = jwtUtil.extractEmail(token);
-
-            if(email != null && SecurityContextHolder.getContext().getAuthentication() == null){
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-
-                if(jwtUtil.isTokenValid(token, email)){
-                    UsernamePasswordAuthenticationToken authToken =
-                            new UsernamePasswordAuthenticationToken(
-                                    userDetails, null, userDetails.getAuthorities());
-
-                    SecurityContextHolder.getContext().setAuthentication(authToken);
-                }
+        String token = authHeader.substring(7);
+        jwtUtil.validateAndGetEmail(token).ifPresent(email -> {
+            if (SecurityContextHolder.getContext().getAuthentication() != null) {
+                return;
             }
+            try {
+                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                UsernamePasswordAuthenticationToken authToken =
+                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+            } catch (UsernameNotFoundException e) {
+                log.debug("Token for unknown user {}", email);
+            }
+        });
 
-
-        } catch (Exception e) {
-            log.error("error in jwt filter"+ e.getMessage());
-        }
+        // Invalid/expired token -> request continues unauthenticated -> 401 on protected routes
         filterChain.doFilter(request, response);
     }
 }

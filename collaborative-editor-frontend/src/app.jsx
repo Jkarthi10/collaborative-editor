@@ -5,7 +5,7 @@ import ProtectedRoute from './context/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-import Room from './pages/Room';
+import DocumentPage from './pages/DocumentPage';
 
 export default function App(){
     return (
@@ -15,21 +15,21 @@ export default function App(){
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
 
-                <Route path="/dashboard" 
+                <Route path="/dashboard"
                     element={
                         <ProtectedRoute>
                             <Dashboard />
                         </ProtectedRoute>
                     } />
 
-                <Route path = "/rooms"
+                <Route path="/documents/:documentId"
                     element={
                         <ProtectedRoute>
-                            <Room/>
+                            <DocumentPage />
                         </ProtectedRoute>
                     }
                     />
-                <Route path="*" element={<Navigate to="/login" replace />} />
+                <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
             </BrowserRouter>
         </AuthProvider>

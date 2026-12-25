@@ -18,6 +18,7 @@ export function AuthProvider({ children }){
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         setUser(null);
+        clearOfflineCopies();
     };
 
     return (
@@ -29,4 +30,13 @@ export function AuthProvider({ children }){
 
 export function useAuth() {
     return useContext(AuthContext);
+}
+
+// Documents are cached in IndexedDB for offline editing; don't leave them behind for the next user
+async function clearOfflineCopies() {
+    if (!window.indexedDB?.databases) return;
+    const databases = await window.indexedDB.databases();
+    databases
+        .filter((db) => db.name?.startsWith('collab-doc-'))
+        .forEach((db) => window.indexedDB.deleteDatabase(db.name));
 }

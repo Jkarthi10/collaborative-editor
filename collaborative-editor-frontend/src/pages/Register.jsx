@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useNavigate, Link} from 'react-router-dom';
+import {useNavigate, useLocation, Link} from 'react-router-dom';
 import {useAuth} from '../context/AuthContext';
 import api from '../api/axios';
 
@@ -12,6 +12,8 @@ export default function Register(){
 
     const {login} = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+    const from = location.state?.from || '/dashboard';
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -23,7 +25,7 @@ export default function Register(){
             const {token, username: name, email:userEmail} = response.data;
 
             login(token, name, userEmail);
-            navigate('/dashboard');
+            navigate(from, { replace: true });
         }catch(err){
             setError(err.response?.data?.message || 'Registration failed, please try again');
         }finally{
@@ -32,48 +34,43 @@ export default function Register(){
     };
 
     return (
-        <div>
-            <h2>Register</h2>
+        <div className="auth-page">
+            <form onSubmit={handleSubmit} className="card auth-card">
+                <h2>Register</h2>
 
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <input 
-                        type="text"
-                        placeholder="Username"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                    />
-                </div>
+                <input
+                    type="text"
+                    placeholder="Username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                />
+                <input
+                    type="email"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                />
+                <input
+                    type="password"
+                    value={password}
+                    placeholder="Password (min. 6 characters)"
+                    onChange={(e) => setPassword(e.target.value)}
+                    minLength={6}
+                    required
+                />
 
-                <div>
-                    <input 
-                        type = "email"
-                        placeholder="Email"
-                        value = {email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        />
-                </div>
+                {error && <p className="error">{error}</p>}
 
-                <div>
-                    <input
-                        type = "password"
-                        value = {password}
-                        placeholder="Password"
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        />
-                </div>
-
-                <button type = "submit" disabled={loading}>
+                <button type="submit" disabled={loading}>
                     {loading ? 'Registering...' : 'Register'}
                 </button>
-            </form>
 
-            <p style = {{marginTop: 12}}>
-                Already have an account? <Link to="/login">Login</Link>
-            </p>
+                <p className="muted">
+                    Already have an account? <Link to="/login" state={{ from }}>Login</Link>
+                </p>
+            </form>
         </div>
     );
 }
