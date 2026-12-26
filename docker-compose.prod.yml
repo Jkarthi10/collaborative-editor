@@ -1,0 +1,43 @@
+# Production settings, used on the server on top of docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile cluster up -d --build
+#
+# Needs a .env file next to this one (see .env.example). Caddy is the only way in: it serves the
+# React app over HTTPS and forwards API and WebSocket traffic to nginx, which balances the two backends.
+
+x-backend-prod: &backend-prod
+  restart: unless-stopped
+  environment:
+    JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+    ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://${DOMAIN}}
+    # Two backends share a 2 GB server with PostgreSQL and Redis
+    JAVA_TOOL_OPTIONS: -Xmx300m
+
+services:
+  postgres:
+    ports: !reset []        # reachable only from the other containers
+  redis:
+    ports: !reset []
+  backend-1: *backend-prod
+  backend-2: *backend-prod
+  nginx:
+    restart: unless-stopped
+    ports: !reset []
+  caddy:
+    build: ./collaborative-editor-frontend
+    profiles: ["cluster"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - caddy_data:/data    # keeps the certificate across restarts
+      - caddy_config:/config
+    depends_on:
+      - nginx
+
+volumes:
+  caddy_data:
+  caddy_config:
